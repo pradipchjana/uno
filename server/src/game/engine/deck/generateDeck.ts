@@ -1,4 +1,4 @@
-import { Card, Color, Action } from "../../models/Card";
+import { Action, Card, Color } from "../../models/Card";
 
 /**
  * Generates a standard UNO deck with 108 cards.

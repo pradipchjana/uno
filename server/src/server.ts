@@ -1,0 +1,37 @@
+import express, { Request, Response } from "express";
+import * as roomService from "./game/services/roomService";
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+
+/**
+ * Health check endpoint
+ */
+app.get("/health", (req: Request, res: Response) => {
+  res.json({ status: "ok" });
+});
+
+/**
+ * Create room endpoint
+ */
+app.post("/room/create", (req: Request, res: Response) => {
+  try {
+    const { playerName } = req.body;
+
+    if (!playerName) {
+      res.status(400).json({ error: "playerName is required" });
+      return;
+    }
+
+    const room = roomService.createRoom(playerName);
+    res.status(201).json(room);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to create room" });
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});

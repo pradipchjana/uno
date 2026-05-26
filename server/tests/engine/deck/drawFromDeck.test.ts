@@ -1,6 +1,6 @@
-import { describe, it, expect } from "vitest";
-import { drawFromDeck } from "../../src/game/engine/deck/drawFromDeck";
-import { generateDeck } from "../../src/game/engine/deck/generateDeck";
+import { describe, expect, it } from "vitest";
+import { drawFromDeck } from "@/game/engine/deck/drawFromDeck";
+import { generateDeck } from "@/game/engine/deck/generateDeck";
 
 describe("drawFromDeck", () => {
   it("should draw correct number of cards", () => {
