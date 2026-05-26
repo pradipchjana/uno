@@ -1,0 +1,84 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #0066cc;
+  --primary-dark: #0052a3;
+  --secondary: #ff6b35;
+  --success: #06d6a0;
+  --danger: #ff4757;
+  --warning: #ffa502;
+  --bg-dark: #0d1b2a;
+  --bg-darker: #051117;
+  --bg-card: #1a2f42;
+  --text-primary: #ffffff;
+  --text-secondary: #b0c4de;
+  --border-color: #2a4a6a;
+  --card-red: #e74c3c;
+  --card-blue: #3498db;
+  --card-green: #2ecc71;
+  --card-yellow: #f1c40f;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+}
+
+.connecting-screen,
+.error-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+.connecting-screen h1,
+.error-screen h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.error-banner {
+  background-color: var(--danger);
+  color: white;
+  padding: 1rem;
+  text-align: center;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

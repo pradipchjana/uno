@@ -115,6 +115,13 @@ export function startGame(roomId: string): Room {
 }
 
 /**
+ * Updates a room's state.
+ */
+export function updateRoom(room: Room): void {
+  roomStore.updateRoom(room);
+}
+
+/**
  * Deletes a room (cleanup).
  */
 export function deleteRoom(roomId: string): void {

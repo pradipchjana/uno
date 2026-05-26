@@ -1,0 +1,100 @@
+.card {
+  width: 80px;
+  height: 120px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  position: relative;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  position: relative;
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card-action-badge {
+  font-size: 0.7rem;
+  position: absolute;
+  bottom: 4px;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Card Colors */
+.card-red {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.card-blue {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.card-green {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+}
+
+.card-yellow {
+  background: linear-gradient(135deg, #f1c40f 0%, #d4a017 100%);
+}
+
+/* Card Action */
+.card-action {
+  font-size: 0.8rem;
+}
+
+/* Card States */
+.card:hover:not(.card-hidden) {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card-playable {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-playable:hover {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 8px 20px rgba(0, 0, 0, 0.5);
+  transform: translateY(-12px) scale(1.08);
+}
+
+.card-selected {
+  transform: translateY(-15px) scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.8), 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Hidden Card */
+.card-hidden {
+  background: linear-gradient(135deg, #1a3a52 0%, #0f2438 100%);
+  cursor: default;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card-hidden .card-inner {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+.card-hidden:hover {
+  transform: none;
+}
