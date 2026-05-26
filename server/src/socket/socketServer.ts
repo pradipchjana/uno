@@ -6,9 +6,10 @@ import { drawCard, playCard } from "../game/engine/gameEngine";
 import { Room, RoomStatus } from "../game/models/Room";
 
 export function setupSocketServer(httpServer: HTTPServer): Server {
+  const clientOrigin = process.env.CLIENT_URL || "http://localhost:3000";
   const io = new Server(httpServer, {
     cors: {
-      origin: process.env.CLIENT_URL || "http://localhost:3000",
+      origin: [clientOrigin],
       methods: ["GET", "POST"],
     },
   });
@@ -73,8 +74,10 @@ export function setupSocketServer(httpServer: HTTPServer): Server {
           }
           roomSockets.get(roomId)!.add(socket.id);
 
-          // Broadcast to all players in room
-          io.to(roomId).emit("player_joined", { room });
+          // Notify the joining player directly with their playerId,
+          // and broadcast room updates to the other player.
+          socket.emit("player_joined", { room, playerId });
+          socket.to(roomId).emit("player_joined", { room });
 
           // Start game if 2 players
           if (room.players.length === 2) {

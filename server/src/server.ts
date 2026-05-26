@@ -5,7 +5,7 @@ import setupSocketServer from "./socket/socketServer";
 
 const app = express();
 const httpServer = http.createServer(app);
-const PORT = process.env.PORT || 4000;
+const PORT = 4000;
 
 app.use(express.json());
 
@@ -22,7 +22,7 @@ app.get("/health", (req: Request, res: Response) => {
 /**
  * Create room endpoint
  */
-app.post("/room/create", (req: Request, res: Response) => {
+app.post("  ", (req: Request, res: Response) => {
   try {
     const { playerName } = req.body;
 

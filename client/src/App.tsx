@@ -28,6 +28,8 @@ export function App() {
       try {
         const s = await connectSocket();
         setSocket(s);
+        setAppState("lobby");
+        setError(null);
 
         // Socket event listeners
         s.on("room_created", (data: any) => {
@@ -35,25 +37,31 @@ export function App() {
           setPlayerId(data.player?.id || data.playerId);
           setAppState("waiting");
           setError(null);
+          setIsLoading(false);
         });
 
         s.on("player_joined", (data: any) => {
           setRoom(data.room);
-          setAppState("game");
+          if (data.playerId) {
+            setPlayerId(data.playerId);
+          }
+          setAppState("waiting");
           setError(null);
+          setIsLoading(false);
         });
 
         s.on("game_started", (data: any) => {
           setRoom((prev) =>
-            prev ? { ...prev, gameState: data.gameState } : null
+            prev ? { ...prev, gameState: data.gameState } : null,
           );
           setAppState("game");
           setError(null);
+          setIsLoading(false);
         });
 
         s.on("game_updated", (data: any) => {
           setRoom((prev) =>
-            prev ? { ...prev, gameState: data.gameState } : null
+            prev ? { ...prev, gameState: data.gameState } : null,
           );
           setGameError("");
         });
@@ -67,16 +75,17 @@ export function App() {
           setRoom((prev) =>
             prev && prev.gameState
               ? {
-                ...prev,
-                gameState: { ...prev.gameState, winner: data.playerId },
-              }
-              : null
+                  ...prev,
+                  gameState: { ...prev.gameState, winner: data.playerId },
+                }
+              : null,
           );
         });
 
         s.on("error", (data: any) => {
           setError({ message: data.message });
           setIsLoading(false);
+          setAppState("lobby");
         });
 
         s.on("connect_error", () => {
@@ -176,7 +185,21 @@ export function App() {
     );
   }
 
-  if ((appState === "waiting" || appState === "game") && room && socket) {
+  if (appState === "waiting" && room) {
+    return (
+      <div className="app-container">
+        <div className="waiting-screen">
+          <h1>Waiting for player...</h1>
+          <p>
+            Room ID: <strong>{room.id}</strong>
+          </p>
+          <p>Share this room ID with another player to start the game.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (appState === "game" && room && socket) {
     return (
       <div className="app-container">
         <Game

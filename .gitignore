@@ -1,0 +1,27 @@
+# Root .gitignore for monorepo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Dependencies (each workspace has its own)
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/build/
+
+# Logs
+**/logs/
+**/*.log
+
+# Environment
+.env
+.env.local
