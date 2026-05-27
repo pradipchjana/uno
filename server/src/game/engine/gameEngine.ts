@@ -5,6 +5,7 @@ import canPlayCard from "./canPlayCard";
 import applyCardEffect from "./applyCardEffect";
 import checkWinner from "./checkWinner";
 import { drawFromDeck } from "./deck/drawFromDeck";
+import nextTurn from "./nextTurn";
 
 export interface PlayOptions {
   chosenColor?: string;
@@ -50,11 +51,15 @@ export function drawCard(
   const players = state.players.map((p) => ({ ...p, hand: [...p.hand] }));
   players[state.currentPlayerIndex].hand.push(...draw.drawn);
 
-  return {
+  const drawnState: GameState = {
     ...state,
     players,
     deck: draw.remaining,
   };
+
+  // Advance turn after drawing (draw-then-pass behavior)
+  const advanced = nextTurn(drawnState, 1);
+  return advanced;
 }
 
 export default { playCard, drawCard };

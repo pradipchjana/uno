@@ -21,7 +21,11 @@ function generatePlayerId(): string {
  * Creates a new room with the first player.
  * Returns the created Room.
  */
-export function createRoom(playerName: string): Room {
+export function createRoom(playerName: string, maxPlayers = 2): Room {
+  if (maxPlayers < 2 || maxPlayers > 6) {
+    throw new Error("maxPlayers must be between 2 and 6");
+  }
+
   const playerId = generatePlayerId();
   const player: Player = {
     id: playerId,
@@ -32,6 +36,7 @@ export function createRoom(playerName: string): Room {
   const room: Room = {
     id: generateRoomId(),
     players: [player],
+    maxPlayers,
     gameState: null,
     status: RoomStatus.WAITING,
     createdAt: Date.now(),
@@ -65,7 +70,7 @@ export function joinRoom(roomId: string, playerName: string): Room {
     throw new Error("Room is not accepting new players");
   }
 
-  if (room.players.length >= 2) {
+  if (room.players.length >= room.maxPlayers) {
     throw new Error("Room is full");
   }
 
@@ -94,8 +99,8 @@ export function joinRoom(roomId: string, playerName: string): Room {
 export function startGame(roomId: string): Room {
   const room = getRoom(roomId);
 
-  if (room.players.length !== 2) {
-    throw new Error("Game requires exactly 2 players");
+  if (room.players.length !== room.maxPlayers) {
+    throw new Error("Room is not full yet");
   }
 
   if (room.status !== RoomStatus.WAITING) {

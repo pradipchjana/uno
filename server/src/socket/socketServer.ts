@@ -24,9 +24,11 @@ export function setupSocketServer(httpServer: HTTPServer): Server {
     // Create room
     socket.on(
       "create_room",
-      ({ playerName }: { playerName: string }) => {
+      (
+        { playerName, maxPlayers }: { playerName: string; maxPlayers?: number },
+      ) => {
         try {
-          const room = roomService.createRoom(playerName);
+          const room = roomService.createRoom(playerName, maxPlayers ?? 2);
           const playerId = room.players[0].id;
 
           socket.data.playerId = playerId;
@@ -61,7 +63,7 @@ export function setupSocketServer(httpServer: HTTPServer): Server {
       ({ roomId, playerName }: { roomId: string; playerName: string }) => {
         try {
           const room = roomService.joinRoom(roomId, playerName);
-          const playerId = room.players[1].id;
+          const playerId = room.players[room.players.length - 1].id;
 
           socket.data.playerId = playerId;
           socket.data.roomId = roomId;
@@ -75,12 +77,11 @@ export function setupSocketServer(httpServer: HTTPServer): Server {
           roomSockets.get(roomId)!.add(socket.id);
 
           // Notify the joining player directly with their playerId,
-          // and broadcast room updates to the other player.
+          // and broadcast room updates to the other players.
           socket.emit("player_joined", { room, playerId });
           socket.to(roomId).emit("player_joined", { room });
 
-          // Start game if 2 players
-          if (room.players.length === 2) {
+          if (room.players.length === room.maxPlayers) {
             const activeRoom = roomService.startGame(roomId);
             io.to(roomId).emit("game_started", {
               gameState: activeRoom.gameState,
