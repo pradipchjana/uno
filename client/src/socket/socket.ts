@@ -5,7 +5,7 @@ const SOCKET_URL = (import.meta.env as any).VITE_SOCKET_URL ||
 
 export interface SocketEvents {
   // Outgoing
-  create_room: (data: { playerName: string }) => void;
+  create_room: (data: { playerName: string; maxPlayers: number }) => void;
   join_room: (data: { roomId: string; playerName: string }) => void;
   play_card: (data: { cardId: string; chosenColor?: string }) => void;
   draw_card: () => void;

@@ -5,14 +5,12 @@ interface PlayerPanelProps {
   player: Player;
   isCurrentTurn: boolean;
   isOpponent?: boolean;
-  roomId?: string;
 }
 
 export function PlayerPanel({
   player,
   isCurrentTurn,
   isOpponent = false,
-  roomId,
 }: PlayerPanelProps) {
   return (
     <div

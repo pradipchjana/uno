@@ -48,6 +48,7 @@ export enum RoomStatus {
 export interface Room {
   id: string;
   players: Player[];
+  maxPlayers: number;
   gameState: GameState | null;
   status: RoomStatus;
   createdAt: number;

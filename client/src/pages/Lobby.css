@@ -95,7 +95,8 @@
   color: var(--text-primary);
 }
 
-.lobby-form input {
+.lobby-form input,
+.lobby-form select {
   padding: 1rem;
   font-size: 1rem;
   border: 1px solid var(--border-color);
@@ -105,7 +106,12 @@
   transition: all 0.3s ease;
 }
 
-.lobby-form input:focus {
+.lobby-form select {
+  appearance: none;
+}
+
+.lobby-form input:focus,
+.lobby-form select:focus {
   outline: none;
   border-color: var(--primary);
   background: rgba(26, 47, 66, 0.8);
@@ -161,10 +167,24 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.room-select-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.room-select-label select {
+  width: 100%;
 }
 
 @keyframes fadeInUp {
@@ -172,6 +192,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);

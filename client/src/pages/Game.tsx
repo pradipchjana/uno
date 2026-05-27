@@ -26,19 +26,30 @@ export function Game({
   error,
 }: GameProps) {
   const gameState = room.gameState as GameState | null;
-  const currentPlayer = gameState?.players.find((p) => p.id === playerId);
-  const opponent = gameState?.players.find((p) => p.id !== playerId);
-  const isPlayerTurn =
-    gameState?.currentPlayerIndex ===
-      gameState?.players.findIndex((p) => p.id === playerId);
+  const currentPlayerIndex = gameState?.players.findIndex(
+    (p) => p.id === playerId,
+  );
+  const currentPlayer =
+    currentPlayerIndex !== undefined && currentPlayerIndex >= 0
+      ? gameState?.players[currentPlayerIndex]
+      : null;
+  const otherPlayers =
+    gameState?.players.filter((p) => p.id !== playerId) || [];
+  const isPlayerTurn = gameState?.currentPlayerIndex === currentPlayerIndex;
 
-  const playableCardIds = gameState && currentPlayer
-    ? currentPlayer.hand
-      .filter((card) => canPlayCard(gameState, card))
-      .map((card) => card.id)
-    : [];
+  const playableCardIds =
+    gameState && currentPlayer
+      ? currentPlayer.hand
+          .filter((card) => canPlayCard(gameState, card))
+          .map((card) => card.id)
+      : [];
 
-  if (!gameState || !currentPlayer || !opponent) {
+  if (
+    !gameState ||
+    !currentPlayer ||
+    currentPlayerIndex === undefined ||
+    currentPlayerIndex < 0
+  ) {
     return <div className="game-container">Loading game...</div>;
   }
 
@@ -72,28 +83,35 @@ export function Game({
 
       {/* Main Game Area */}
       <div className="game-main">
-        {/* Top: Opponent */}
-        <div className="game-opponent-area">
-          <PlayerPanel
-            player={opponent}
-            isCurrentTurn={gameState.currentPlayerIndex !==
-              gameState.players.indexOf(currentPlayer)}
-            isOpponent
-            roomId={room.id}
-          />
-          <div className="opponent-hand-preview">
-            {Array.from({ length: opponent.hand.length }).map((_, i) => (
-              <Card
-                key={i}
-                card={{
-                  id: `hidden-${i}`,
-                  color: opponent.hand[i]?.color || "RED",
-                  value: 0,
-                }}
-                hidden
-              />
-            ))}
-          </div>
+        <div className={`game-opponents players-${otherPlayers.length}`}>
+          {otherPlayers.map((player) => {
+            const isCurrentTurnOpponent =
+              gameState.currentPlayerIndex ===
+              gameState.players.findIndex((p) => p.id === player.id);
+
+            return (
+              <div key={player.id} className="opponent-slot">
+                <PlayerPanel
+                  player={player}
+                  isCurrentTurn={isCurrentTurnOpponent}
+                  isOpponent
+                />
+                <div className="opponent-hand-preview">
+                  {Array.from({ length: player.hand.length }).map((_, i) => (
+                    <Card
+                      key={`${player.id}-hidden-${i}`}
+                      card={{
+                        id: `hidden-${player.id}-${i}`,
+                        color: player.hand[i]?.color || "RED",
+                        value: 0,
+                      }}
+                      hidden
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Center: Game Board */}
@@ -107,11 +125,7 @@ export function Game({
 
         {/* Bottom: Player Hand */}
         <div className="game-hand-area">
-          <PlayerPanel
-            player={currentPlayer}
-            isCurrentTurn={isPlayerTurn}
-            roomId={room.id}
-          />
+          <PlayerPanel player={currentPlayer} isCurrentTurn={isPlayerTurn} />
           <Hand
             cards={currentPlayer.hand}
             onCardClick={onPlayCard}

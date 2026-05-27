@@ -2,22 +2,25 @@ import React, { useState } from "react";
 import "./Lobby.css";
 
 interface LobbyProps {
-  onCreateRoom: (playerName: string) => void;
+  onCreateRoom: (playerName: string, maxPlayers: number) => void;
   onJoinRoom: (roomId: string, playerName: string) => void;
   isLoading?: boolean;
 }
 
-export function Lobby(
-  { onCreateRoom, onJoinRoom, isLoading = false }: LobbyProps,
-) {
+export function Lobby({
+  onCreateRoom,
+  onJoinRoom,
+  isLoading = false,
+}: LobbyProps) {
   const [mode, setMode] = useState<"menu" | "create" | "join">("menu");
   const [playerName, setPlayerName] = useState("");
   const [roomId, setRoomId] = useState("");
+  const [maxPlayers, setMaxPlayers] = useState(2);
 
   const handleCreateRoom = (e: React.FormEvent) => {
     e.preventDefault();
     if (playerName.trim()) {
-      onCreateRoom(playerName.trim());
+      onCreateRoom(playerName.trim(), maxPlayers);
     }
   };
 
@@ -33,7 +36,7 @@ export function Lobby(
       <div className="lobby-container">
         <div className="lobby-header">
           <h1 className="game-title">UNO Multiplayer</h1>
-          <p className="game-subtitle">2-Player Real-Time Game</p>
+          <p className="game-subtitle">Create or join a room for 2–6 players</p>
         </div>
 
         <div className="lobby-buttons">
@@ -69,6 +72,20 @@ export function Lobby(
             disabled={isLoading}
             autoFocus
           />
+          <label className="room-select-label">
+            Max players
+            <select
+              value={maxPlayers}
+              onChange={(e) => setMaxPlayers(Number(e.target.value))}
+              disabled={isLoading}
+            >
+              {[2, 3, 4, 5, 6].map((count) => (
+                <option key={count} value={count}>
+                  {count}
+                </option>
+              ))}
+            </select>
+          </label>
           <button type="submit" disabled={isLoading || !playerName.trim()}>
             {isLoading ? "Creating..." : "Create Room"}
           </button>
@@ -77,6 +94,7 @@ export function Lobby(
             onClick={() => {
               setMode("menu");
               setPlayerName("");
+              setMaxPlayers(2);
             }}
             disabled={isLoading}
           >

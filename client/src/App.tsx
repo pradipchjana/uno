@@ -106,10 +106,10 @@ export function App() {
   }, []);
 
   const handleCreateRoom = useCallback(
-    (playerName: string) => {
+    (playerName: string, maxPlayers: number) => {
       if (!socket) return;
       setIsLoading(true);
-      socket.emit("create_room", { playerName });
+      socket.emit("create_room", { playerName, maxPlayers });
     },
     [socket],
   );
@@ -189,11 +189,21 @@ export function App() {
     return (
       <div className="app-container">
         <div className="waiting-screen">
-          <h1>Waiting for player...</h1>
-          <p>
+          <h1>Waiting for players...</h1>
+          <p className="room-detail">
             Room ID: <strong>{room.id}</strong>
           </p>
-          <p>Share this room ID with another player to start the game.</p>
+          <p className="room-detail">
+            Players: {room.players.length}/{room.maxPlayers}
+          </p>
+          <div className="player-list">
+            {room.players.map((player) => (
+              <div key={player.id} className="player-list-item">
+                {player.name}
+              </div>
+            ))}
+          </div>
+          <p>Share this room ID and wait until the lobby fills to start.</p>
         </div>
       </div>
     );
