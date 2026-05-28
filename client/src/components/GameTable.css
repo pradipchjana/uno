@@ -1,0 +1,188 @@
+.game-container-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: radial-gradient(circle at center, #10345d 0%, #071426 70%);
+}
+
+/* TOP BAR */
+.top-bar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 100;
+}
+
+.room-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 18px;
+  border-radius: 16px;
+  width: 220px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.room-box h2 {
+  font-size: 22px;
+  color: #ffd54a;
+  margin-bottom: 10px;
+}
+
+.room-box p {
+  color: #b8c4d6;
+  font-size: 14px;
+}
+
+/* CENTRAL TABLE */
+.table {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 850px;
+  height: 520px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #0d3157, #092240);
+  border: 12px solid #2b1b11;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+/* PLAYER BADGES */
+.player-badge-wrapper {
+  position: absolute;
+  z-index: 50;
+}
+
+.player-badge-wrapper.p1 {
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.player-badge-wrapper.p2 {
+  top: 200px;
+  left: 60px;
+}
+
+.player-badge-wrapper.p3 {
+  bottom: 180px;
+  left: 80px;
+}
+
+.player-badge-wrapper.p4 {
+  top: 200px;
+  right: 60px;
+}
+
+.player-badge-wrapper.p5 {
+  bottom: 180px;
+  right: 80px;
+}
+
+.player-badge-wrapper.p6 {
+  bottom: 80px;
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.player-badge-wrapper.you {
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* CENTER BOARD */
+.center-board {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 40;
+}
+
+.piles {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.pile-wrapper {
+  text-align: center;
+}
+
+.pile-wrapper p {
+  margin-top: 12px;
+  font-size: 15px;
+  color: #d5deeb;
+}
+
+/* HAND */
+.hand-container {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+}
+
+@media (max-width: 1024px) {
+  .table {
+    width: 650px;
+    height: 400px;
+  }
+
+  .piles {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .table {
+    width: 500px;
+    height: 300px;
+    border-width: 8px;
+  }
+
+  .top-bar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .room-box {
+    width: 180px;
+    padding: 12px;
+  }
+
+  .room-box h2 {
+    font-size: 18px;
+  }
+
+  .room-box p {
+    font-size: 12px;
+  }
+
+  .piles {
+    gap: 30px;
+  }
+
+  .player-badge-wrapper.p1 {
+    top: 60px;
+  }
+
+  .player-badge-wrapper.p2 {
+    top: 120px;
+    left: 30px;
+  }
+
+  .player-badge-wrapper.p4 {
+    top: 120px;
+    right: 30px;
+  }
+}

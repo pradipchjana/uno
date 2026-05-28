@@ -1,44 +1,21 @@
 .hand {
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1.5rem;
-  background: rgba(26, 47, 66, 0.6);
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-}
-
-.hand-label {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 600;
-}
-
-.hand-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 12px;
   justify-content: center;
-  align-items: flex-end;
+  align-items: center;
 }
 
-.hand-disabled {
+.hand.hand-disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.hand-disabled .card {
+.hand.hand-disabled .card {
   cursor: not-allowed;
 }
 
 @media (max-width: 768px) {
   .hand {
-    padding: 1rem;
-  }
-
-  .hand-cards {
-    gap: 0.5rem;
+    gap: 8px;
   }
 }

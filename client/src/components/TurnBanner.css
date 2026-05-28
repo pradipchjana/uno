@@ -1,0 +1,16 @@
+.turn-box {
+  margin-bottom: 40px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 18px 40px;
+  border-radius: 20px;
+}
+
+.turn-box h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.turn-box p {
+  color: #cdd8e7;
+}

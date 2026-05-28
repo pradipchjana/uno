@@ -1,16 +1,16 @@
 .card {
-  width: 80px;
-  height: 120px;
-  border-radius: 12px;
+  width: 90px;
+  height: 135px;
+  border-radius: 14px;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
   position: relative;
-  border: 2px solid rgba(0, 0, 0, 0.2);
+  border: 4px solid rgba(255, 255, 255, 0.15);
   transform-origin: bottom center;
   will-change: transform;
 }
@@ -27,7 +27,7 @@
 }
 
 .card-value {
-  font-size: 2rem;
+  font-size: 44px;
   font-weight: bold;
   color: white;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
@@ -65,8 +65,8 @@
 
 /* Card States */
 .card:hover:not(.card-hidden) {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
 }
 
 .card-playable {

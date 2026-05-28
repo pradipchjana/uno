@@ -25,19 +25,16 @@ export function Hand({
   };
 
   return (
-    <div className="hand">
-      <div className="hand-label">Your Hand</div>
-      <div className={`hand-cards ${disabled ? "hand-disabled" : ""}`}>
-        {cards.map((card) => (
-          <Card
-            key={card.id}
-            card={card}
-            onClick={() => handleCardClick(card.id)}
-            playable={playableCardIds.includes(card.id)}
-            selected={selectedCardId === card.id}
-          />
-        ))}
-      </div>
+    <div className={`hand ${disabled ? "hand-disabled" : ""}`}>
+      {cards.map((card) => (
+        <Card
+          key={card.id}
+          card={card}
+          onClick={() => handleCardClick(card.id)}
+          playable={playableCardIds.includes(card.id)}
+          selected={selectedCardId === card.id}
+        />
+      ))}
     </div>
   );
 }

@@ -1,0 +1,37 @@
+.card-pile {
+  width: 110px;
+  height: 160px;
+  border-radius: 16px;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.card-pile.draw-card {
+  background: black;
+  color: red;
+  font-size: 28px;
+}
+
+.card-pile.draw-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.card-pile.draw-card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.card-pile.discard-card {
+  background: #ffd11a;
+  color: black;
+  font-size: 60px;
+}
